@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los 36 Imprescindibles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and confident, for memorising a bar exam
+   IDEA the bartender's recipe card rack: each drink is a card with its glass drawn on it, poured and garnished
+   PICTURE a 12x3 back-bar shelf of the 36 glasses (one column per class) that fill with colour as you master them; a real glass fills as you answer
+   COLOUR Pipe's brand: Navy ground band, Deep Teal support, Turquoise only for action and mastery, Platinum lines
+   TYPE Sora for names and numbers, Inter for recipes
+   LAYOUT navy shelf band on top with stats beside it; three tabs; content in one 1240px column; phone stacks shelf under title */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F8,#061a30);--card:light-dark(#fff,#0c2946);--ink:light-dark(#0A2342,#F4F6F8);--mute:light-dark(#4b5f74,#a9b6c4);--line:light-dark(#D5D9DE,#1e4163);--acc:#35BDB7;--accink:light-dark(#0F4D5C,#35BDB7);--teal:#0F4D5C;--navy:#0A2342;--ok:light-dark(#0F4D5C,#35BDB7);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#e9f6f5,#0f3a4a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sora{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--navy);color:#F4F6F8;padding:clamp(24px,4vw,48px) 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.lead{color:#D5D9DE;margin:0 0 18px;max-width:46ch}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.stat b{display:block;font:700 clamp(28px,4vw,40px)/1 Sora,sans-serif;color:var(--acc)}
+.stat span{font-size:13px;color:#D5D9DE}
+.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 2px;padding:14px 12px 10px;background:#0F4D5C;border-radius:14px 14px 0 0}
+.shelf .col{display:grid;gap:2px;justify-items:center}
+.shelf .gl{width:100%;max-width:38px;color:#D5D9DE;cursor:pointer;border:0;background:none;padding:0;border-radius:6px}
+.shelf .gl svg{width:100%;height:auto;display:block}
+.shelf .gl:focus-visible{outline:2px solid var(--acc)}
+.shelf .num{font:600 11px Sora,sans-serif;color:#D5D9DE;text-align:center;padding-top:4px;border-top:2px solid #0A2342;width:100%}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:22px}
+nav button{font:600 15px Sora,sans-serif;color:#D5D9DE;background:none;border:0;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+main{padding:28px 0 64px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);font:500 14px Inter,sans-serif;padding:0 14px;min-height:42px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+input[type=search],select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:42px}
+input[type=search]{flex:1 1 200px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{font:600 15px Sora,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0 18px;min-height:46px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#0A2342}
+.btn:hover{border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;white-space:nowrap}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.group h2{font-size:22px;margin:28px 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.group h2 small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 14px}
+.card .pic{grid-row:span 3;color:var(--ink);align-self:start}
+.card h3{margin:0;font-size:19px;line-height:1.2}
+.meta{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{font:500 13px Inter,sans-serif;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--accink);white-space:nowrap}
+.chip.g{background:none;border:1px solid var(--line);color:var(--ink)}
+.ing{grid-column:1/-1;list-style:none;padding:8px 0 0;margin:6px 0 0;border-top:1px solid var(--line)}
+.ing li{display:grid;grid-template-columns:5.2em 3.6em minmax(0,1fr);gap:8px;padding:3px 0;font-size:15px}
+.ing .oz{font:600 15px Sora,sans-serif;text-align:right;white-space:nowrap}
+.ing .ml{color:var(--mute);font-size:13px;text-align:right;white-space:nowrap;padding-top:2px}
+.extra{grid-column:1/-1;font-size:14px;color:var(--mute);margin:6px 0 0}
+.extra b{color:var(--ink);font-weight:600}
+body.hide .oz,body.hide .ml{filter:blur(6px);cursor:pointer;transition:filter .2s}
+body.hide li:hover .oz,body.hide li:hover .ml,body.hide li.show .oz,body.hide li.show .ml{filter:none}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:8px}
+.key{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.key h3{font-size:16px;margin:0 0 4px}
+.key p{margin:0;font-size:14px;color:var(--mute)}
+.stage{max-width:680px;margin:0 auto}
+.bhead{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}
+.bhead .pic{color:var(--ink)}
+.bhead h3{font-size:clamp(24px,4vw,32px);margin:0;line-height:1.1}
+.rate{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.count{text-align:center;color:var(--mute);font-size:14px;margin:10px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px)}
+.qn{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;gap:10px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 18px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.q .big{font:700 clamp(32px,6vw,48px)/1.05 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 20px;text-align:center}
+.q h4{font:600 16px Sora,sans-serif;margin:18px 0 8px}
+.artbox{width:min(46vw,170px);margin:0 auto 10px;color:var(--mute);transition:color .3s}
+.artbox svg{width:100%;height:auto;display:block}
+.artbox.ok{color:var(--ok)}
+.artbox.bad{color:var(--bad)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.opt{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px;min-height:46px;font:500 14px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.opt small{color:var(--mute);font-size:12px}
+.opt svg{width:30px;height:38px;color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 1px var(--acc) inset}
+.opt.right{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok) inset}
+.opt.wrong{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset}
+.opt:disabled{cursor:default;opacity:1}
+.verdict{font-weight:600;margin:8px 0 0}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.mcrow{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.mcrow .nm{font:500 14px Inter,sans-serif;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mcrow .nm .mt{font-size:12px;color:var(--mute)}
+.opts.sm{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}
+.opt.sm{min-height:38px;font-size:13px;padding:6px}
+.catlbl{font:600 12px Inter,sans-serif;color:var(--mute);margin:12px 0 4px}
+.catlbl:first-child{margin-top:0}
+.qa{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.score{font:700 clamp(56px,10vw,88px)/1 Sora,sans-serif;color:var(--accink);margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font:600 13px Inter,sans-serif;color:var(--mute)}
+td.c,th.c{text-align:center}
+.y{color:var(--ok);font-weight:700}.n{color:var(--bad);font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.scroll{overflow-x:auto}
+.ex2{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,300px) minmax(180px,1fr);gap:18px;align-items:start}
+.ex2 .center{grid-column:2;text-align:center}
+.ex2 .side{display:flex;flex-direction:column;gap:16px}
+.ex2 .artbox{width:min(70%,220px)}
+.fld{display:flex;flex-direction:column;gap:4px;font:500 13px Inter,sans-serif;color:var(--mute);margin-bottom:8px}
+.fld select{font:15px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px}
+.fld.pair{flex-direction:row;gap:6px}
+.fld.pair select{flex:1;min-width:0}
+.ingrow{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+@media(max-width:860px){.ex2{grid-template-columns:1fr}.ex2 .center{grid-column:1;order:-1}}
+.artbox svg{overflow:visible}
+.artbox.ok svg{filter:drop-shadow(0 6px 12px rgba(53,189,183,.3))}
+.artbox.bad svg{animation:shake .45s}
+.an .rise{animation:rise .95s cubic-bezier(.22,.9,.3,1) both}
+.an .ice{transform-box:fill-box;transform-origin:50% 50%;animation:drop .6s calc(.4s + var(--i,0)*.045s) cubic-bezier(.3,1.35,.5,1) backwards}
+.an .bob{animation:bob 3.6s calc(var(--i,0)*-.55s) ease-in-out infinite}
+.an .foam{transform-box:fill-box;transform-origin:50% 100%;animation:swell .8s .55s ease-out backwards}
+.an .gar{transform-box:fill-box;transform-origin:50% 100%;animation:pop .6s calc(.85s + var(--i,0)*.14s) cubic-bezier(.3,1.5,.5,1) backwards}
+.an .bub{animation:fizz var(--t,3s) var(--d,0s) linear infinite}
+@keyframes rise{from{transform:translateY(var(--f))}to{transform:translateY(var(--t))}}
+@keyframes drop{from{transform:translateY(-26px) rotate(30deg);opacity:0}55%{opacity:1}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-.9px)}}
+@keyframes swell{from{transform:scaleY(.1);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:translateY(-18px) scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fizz{0%{transform:translateY(0);opacity:0}12%{opacity:.9}100%{transform:translateY(var(--h));opacity:0}}
+@keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.shelf{padding:10px 6px 8px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.ing li{grid-template-columns:4.6em 3.2em minmax(0,1fr)}nav button{padding:10px 11px;font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Los 36 imprescindibles</h1>
+    <p class="lead">Taller de Cocktails Bar Academy 2024. Repasa cada receta con su medida en oz y ml, su técnica y su vaso, haz un quiz rápido y simula el examen de 20 al azar armando el trago de verdad.</p>
+    <div class="stats">
+     <div class="stat"><b id="sDom">0</b><span>dominados de 36</span></div>
+     <div class="stat"><b id="sLast">–</b><span>último examen</span></div>
+     <div class="stat"><b id="sBest">–</b><span>mejor examen</span></div>
+    </div>
+   </div>
+   <div class="shelf" id="shelf" aria-label="Estante de los 36 cócteles por clase"></div>
+  </div>
+  <nav role="tablist">
+   <button role="tab" data-v="carta" aria-selected="true">Carta</button>
+   <button role="tab" data-v="quiz" aria-selected="false">Quiz</button>
+   <button role="tab" data-v="examen" aria-selected="false">Examen</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section id="v-carta">
+  <div class="bar">
+   <div class="seg" id="grp">
+    <button data-g="clase" aria-pressed="true">Por clase</button>
+    <button data-g="tec" aria-pressed="false">Por técnica</button>
+    <button data-g="vaso" aria-pressed="false">Por vaso</button>
+   </div>
+   <input type="search" id="q" placeholder="Buscar cóctel o ingrediente" aria-label="Buscar">
+   <label class="chk"><input type="checkbox" id="hideAmt"> Ocultar medidas</label>
+  </div>
+  <div id="carta"></div>
+  <div class="group"><h2>Formato de la prueba <small>así se completa cada trago en la hoja real</small></h2></div>
+  <div class="key" style="margin-bottom:14px"><p>Por cada cóctel que te toque: <b>Nombre</b>, <b>Método</b> (técnica), <b>Cristalería</b> (vaso), <b>Garnish</b>, y cada ingrediente con su medida en <b>OZ</b>, <b>CC</b>, <b>ML</b> y <b>CL</b>.</p></div>
+  <div class="scroll"><table id="convtable"></table></div>
+  <p class="note">CC (centímetros cúbicos) y ML son el mismo valor. 1 oz = 30 ml = 30 cc = 3 cl.</p>
+  <div class="group"><h2>Claves para memorizar</h2></div>
+  <div class="keys">
+   <div class="key"><h3>Familia sour: base + ¾ limón + ¾ goma</h3><p>Pisco Sour (2 oz pisco), Daiquiri (1½ oz ron), Mojito (1½ oz ron, con lima y menta). Mai Tai cambia la goma por ¾ triple sec.</p></div>
+   <div class="key"><h3>Partes iguales</h3><p>1 : 1 : 1 en Negroni, Alexander y Vaina Chilena. 1 : 1 en Americano y Godfather. Hanky Panky es 1½ : 1½ más Fernet.</p></div>
+   <div class="key"><h3>Refrescados (stir)</h3><p>Solo cuatro: Manhattan, Dry Martini, Hanky Panky y Bloody Mary. El Negroni también se acepta refrescado. Todos sin crema ni jugo cítrico fuerte.</p></div>
+   <div class="key"><h3>Machacados</h3><p>Mojito, Mint Julep, Cynar Julep y Caipirinha: se machaca en el vaso y se sirve directo. El Old Fashioned tritura el azúcar.</p></div>
+   <div class="key"><h3>Copa flauta y Borgoña</h3><p>Flauta: Pisco Sour, Rompe Olas, Kir Royal. Borgoña: Gin Tonic, Spritz, Sangría.</p></div>
+   <div class="key"><h3>Conversión</h3><p>1 oz = 30 ml en barra (exacto 29,6). ¼ = 7,5 · ⅓ = 10 · ½ = 15 · ⅔ = 20 · ¾ = 22,5 ml.</p></div>
+  </div>
+ </section>
+
+ <section id="v-quiz" hidden>
+  <div class="bar">
+   <select id="deck" aria-label="Mazo"></select>
+   <button class="btn" id="shuf">Barajar</button>
+   <button class="btn" id="qRefresh">Actualizar</button>
+  </div>
+  <div class="stage">
+   <div class="q" id="quiz"></div>
+   <p class="count" id="qcount"></p>
+   <p class="note">Primero adivina la medida del ingrediente, confirma tu elección y mira si acertaste. Luego pasa a la ficha completa para autoevaluarte y decidir si ya lo dominas.</p>
+  </div>
+ </section>
+
+ <section id="v-examen" hidden>
+  <div id="ex"></div>
+ </section>
+ <p class="note">Recetas tal como aparecen en la carta del taller. ml calculados a 30 ml por onza. Tu progreso se guarda solo en este navegador.</p>
+</main>
+<script>
+{
+const T={directo:['Directo','Build'],machacado:['Machacado','Muddle'],refrescado:['Refrescado','Stir'],batido:['Batido','Shake'],licuado:['Licuado','Blend']};
+const G={
+cocktail:['Copa cocktail','M8 12 L52 12 L30 42 Z M30 42 L30 70 M18 72 L42 72',{cx:30,top:12,lt:16.5,lb:40,bowl:'M8 12 L52 12 L30 42 Z',cl:'M9.6 13.2 L50.4 13.2 L30 40.2 Z',stem:'M30 42 L30 70',foot:[30,72,12],prof:[[12,22],[42,0]]}],
+flauta:['Copa flauta','M22 4 L38 4 Q40 34 30 46 Q20 34 22 4 Z M30 46 L30 70 M20 72 L40 72',{cx:30,top:4,lt:10,lb:44,bowl:'M22 4 L38 4 Q40 34 30 46 Q20 34 22 4 Z',cl:'M23.3 5.5 L36.7 5.5 Q38.4 33.5 30 44.4 Q21.6 33.5 23.3 5.5 Z',stem:'M30 46 L30 70',foot:[30,72,10],prof:[[4,8],[17,8.6],[29.5,7],[38,4.5],[46,0]]}],
+champanera:['Copa champañera','M6 18 L54 18 Q52 38 30 38 Q8 38 6 18 Z M30 38 L30 70 M18 72 L42 72',{cx:30,top:18,lt:22,lb:36.4,bowl:'M6 18 L54 18 Q52 38 30 38 Q8 38 6 18 Z',cl:'M8 19.5 L52 19.5 Q50.2 36.4 30 36.4 Q9.8 36.4 8 19.5 Z',stem:'M30 38 L30 70',foot:[30,72,12],prof:[[18,24],[26.8,21.8],[33,17],[36.5,10],[38,0]]}],
+borgona:['Copa Borgoña','M15 6 L45 6 Q54 30 46 40 Q38 48 30 48 Q22 48 14 40 Q6 30 15 6 Z M30 48 L30 70 M18 72 L42 72',{cx:30,top:6,lt:15,lb:46.5,bowl:'M15 6 L45 6 Q54 30 46 40 Q38 48 30 48 Q22 48 14 40 Q6 30 15 6 Z',cl:'M16.4 7.5 L43.6 7.5 Q52 30 44.6 39 Q37.5 46.5 30 46.5 Q22.5 46.5 15.4 39 Q8 30 16.4 7.5 Z',stem:'M30 48 L30 70',foot:[30,72,12],prof:[[6,15],[16,18.5],[26.5,19.75],[40,16],[46,8],[48,0]]}],
+margarita:['Copa margarita','M4 10 L56 10 Q50 22 38 24 Q34 32 30 36 Q26 32 22 24 Q10 22 4 10 Z M30 36 L30 70 M18 72 L42 72',{cx:30,top:10,lt:14,lb:34,bowl:'M4 10 L56 10 Q50 22 38 24 Q34 32 30 36 Q26 32 22 24 Q10 22 4 10 Z',cl:'M6.5 11.3 L53.5 11.3 Q48.6 21 37 22.8 Q33 30.6 30 34.4 Q27 30.6 23 22.8 Q11.4 21 6.5 11.3 Z',stem:'M30 36 L30 70',foot:[30,72,12],prof:[[10,26],[17,21],[24,8],[30,4.5],[36,0]]}],
+fantasia:['Copa fantasía','M20 6 L40 6 Q46 24 38 36 Q34 44 38 62 L22 62 Q26 44 22 36 Q14 24 20 6 Z M30 62 L30 70 M20 72 L40 72',{cx:30,top:6,lt:12,lb:60.5,bowl:'M20 6 L40 6 Q46 24 38 36 Q34 44 38 62 L22 62 Q26 44 22 36 Q14 24 20 6 Z',cl:'M21.2 7.5 L38.8 7.5 Q44 24 36.6 35.4 Q32 44 35.8 60.5 L24.2 60.5 Q28 44 23.4 35.4 Q16 24 21.2 7.5 Z',stem:'M30 62 L30 70',foot:[30,72,10],prof:[[6,10],[22.5,12.5],[36,8],[46.5,6],[62,8]]}],
+of:['Vaso old fashioned','M10 30 L50 30 L47 72 L13 72 Z M13 68 L47 68',{cx:30,top:30,lt:36,lb:66.5,bot:72,bowl:'M10 30 L50 30 L47 72 L13 72 Z',cl:'M11.4 31.4 L48.6 31.4 L46.3 66.5 L13.7 66.5 Z',prof:[[30,20],[72,17]]}],
+alto:['Vaso long drink','M18 4 L42 4 L40 72 L20 72 Z',{cx:30,top:4,lt:12,lb:68.5,bot:72,bowl:'M18 4 L42 4 L40 72 L20 72 Z',cl:'M19.2 5.2 L40.8 5.2 L39 68.5 L21 68.5 Z',prof:[[4,12],[72,10]]}],
+julep:['Vaso julep','M12 18 L48 18 L44 64 L16 64 Z M18 64 L42 64 L42 72 L18 72 Z',{cx:30,top:18,lt:24,lb:62.6,bot:64,metal:'silver',bowl:'M12 18 L48 18 L44 64 L42 64 L42 72 L18 72 L18 64 L16 64 Z',cl:'M13.4 19.4 L46.6 19.4 L43 62.6 L17 62.6 Z',prof:[[18,18],[64,14]]}],
+mug:['Mug','M8 22 L42 22 L42 72 L8 72 Z M42 32 Q55 32 55 47 Q55 62 42 62',{cx:25,top:22,lt:28,lb:70,bot:72,metal:'copper',handle:'M42 32 Q55 32 55 47 Q55 62 42 62',bowl:'M8 22 L42 22 L42 72 L8 72 Z',cl:'M9.4 23.4 L40.6 23.4 L40.6 70 L9.4 70 Z',prof:[[22,17],[72,17]]}]};
+const C=[
+{n:'Pisco Sour',c:1,k:'All day cocktail',t:['batido'],tt:'Batido',g:['flauta','of'],gt:'Copa flauta o vaso rock',col:'#efe7b0',i:[[2,'Pisco'],[.75,'Jugo de limón fresco'],[.75,'Jarabe de goma'],['1 cdta bar','Albúmina (opcional)']],gar:'Sin garnish: 3 gotas de Angostura encima',tip:'Con pisco peruano y ½ oz de clara de huevo es Pisco Sour Peruano.'},
+{n:'Daiquiri',c:1,k:'Pre dinner',t:['batido'],tt:'Batido',g:['cocktail'],gt:'Copa cocktail',col:'#f2efd2',i:[[1.5,'Ron blanco'],[.75,'Jugo de limón fresco'],[.75,'Jarabe de goma']],gar:'Rodela o twist de limón',tip:'Versión frutal: +2,5 cl de fruta o jarabe frutal en vez de goma.'},
+{n:'Gin Tonic',c:1,k:'All day cocktail',t:['directo'],tt:'Directo al vaso',g:['borgona'],gt:'Copa Borgoña',col:'#d9f1f0',i:[[1.5,'Gin'],[6,'Tónica']],gar:'A elección (botánico del gin)',tip:'Hendrick’s pepino, Beefeater twist de limón, Tanqueray pomelo, Bombay naranja.'},
+{n:'Manhattan',c:2,k:'Pre dinner, aperitivo',t:['refrescado'],tt:'Refrescado o escanciado',g:['cocktail'],gt:'Copa cocktail muy fría',col:'#9b3b1c',i:[[2,'Whiskey'],[1,'Vermouth rojo'],['2 gotas','Bitter Angostura']],gar:'Cereza; perfumar con twist de naranja',tip:'En vaso mezclador, de menor a mayor graduación. 10 s revolviendo.'},
+{n:'Dry Martini',c:2,k:'Pre dinner',t:['refrescado'],tt:'Refrescado o escanciado',g:['cocktail'],gt:'Copa cocktail muy fría',col:'#eef1e6',i:[[2,'Gin'],[1/3,'Vermouth seco']],gar:'2 o 3 aceitunas dentro; perfumar con twist de limón',tip:'20 s revolviendo con 6 rocas de hielo.'},
+{n:'Old Fashioned',c:2,k:'Pre dinner',t:['directo','machacado'],tt:'Directo al vaso',g:['of'],gt:'Vaso old fashioned',col:'#b8692a',i:[[2,'Bourbon o whiskey'],['4 gotas','Bitter Angostura'],['1 cubo','Azúcar'],['1 cdta bar','Agua']],gar:'Media luna o piel de naranja dentro',tip:'Triturar azúcar + Angostura + agua hasta formar jarabe, luego whiskey y hielo.'},
+{n:'Mojito',c:3,k:'Long drink',t:['machacado','directo'],tt:'Machacado, directo al vaso',g:['alto'],gt:'Vaso long drink',col:'#d6efc4',i:[[1.5,'Ron blanco'],[.75,'Jugo de lima fresco'],[.75,'Jarabe de goma'],['1 rama + 4 hojas','Hierbabuena o menta'],['máx. 1 oz','Soda']],gar:'Rama generosa de menta encima',tip:'Machacar suave la menta con goma y lima; ron, hielo y no más de 1 oz de soda.'},
+{n:'Mint Julep',c:3,k:'Long drink',t:['machacado','directo'],tt:'Machacado, directo al vaso',g:['julep','of'],gt:'Vaso julep o vaso old fashioned',col:'#c9a45a',i:[[2.5,'Bourbon whiskey'],[1,'Jarabe de goma'],['4 ramitas','Menta']],gar:'Ramita de menta encima (ideal 3)',tip:'Hielo picado, revolver hasta escarchar el vaso.'},
+{n:'Cynar Julep',c:3,k:'Long drink',t:['machacado','directo'],tt:'Machacado, directo al vaso',g:['julep','of'],gt:'Vaso julep o vaso old fashioned',col:'#7a5a2c',i:[[2,'Cynar'],[1,'Jugo de pomelo'],[.5,'Jarabe simple'],[.5,'Jugo de limón'],['4 ramitos','Menta fresca']],gar:'Ramita de menta encima',tip:'Mismo método que el Mint Julep, con hielo picado.'},
+{n:'Negroni',c:4,k:'Aperitivo',t:['directo','refrescado'],tt:'Directo al vaso, refrescado o escanciado',g:['of'],gt:'Vaso old fashioned',col:'#c0262d',i:[[1,'Gin'],[1,'Campari'],[1,'Vermouth rosso']],gar:'Media luna de naranja dentro; perfumar con twist',tip:'Partes iguales 1 : 1 : 1.'},
+{n:'Americano',c:4,k:'Aperitivo',t:['directo'],tt:'Directo al vaso',g:['of'],gt:'Vaso old fashioned',col:'#d2443a',i:[[1,'Campari'],[1,'Vermouth rosso'],['1 dash','Soda']],gar:'Media luna de naranja dentro',tip:'Es un Negroni sin gin y con un dash de soda.'},
+{n:'Spritz',c:4,k:'Sparkling cocktail',t:['directo'],tt:'Directo al vaso',g:['borgona'],gt:'Copa Borgoña',col:'#f07a2a',i:[[2,'Prosecco'],[2,'Aperol'],[1,'Soda']],gar:'Media luna de naranja dentro',tip:'Hugo Spritz: prosecco + licor de saúco + soda.'},
+{n:'Margarita',c:5,k:'Aperitivo',t:['batido','licuado'],tt:'Batido o licuado (frozen)',g:['margarita'],gt:'Copa margarita',col:'#e6efb5',i:[[2,'Tequila silver'],[1,'Triple sec'],[.75,'Jugo de limón'],[.5,'Jarabe de goma (opcional)']],gar:'Borde con crusta de sal',tip:'Humedecer el borde con medio limón y untar en sal.'},
+{n:'Bloody Mary',c:5,k:'Long drink',t:['refrescado'],tt:'Refrescado o escanciado',g:['alto'],gt:'Vaso long drink',col:'#b5231d',i:[[1.5,'Vodka'],[4,'Jugo de tomate'],[.25,'Jugo de limón'],['4 pizcas','Tabasco'],['2 pizcas','Salsa inglesa'],['1 pizca','Sal']],gar:'Bastón de apio y drop de limón',tip:'Revolver suave y servir en vaso alto.'},
+{n:'Caipirinha',c:5,k:'All day cocktail',t:['machacado','directo'],tt:'Machacado, directo al vaso',g:['of'],gt:'Vaso old fashioned',col:'#e3f0c8',i:[[2,'Cachaça'],[.75,'Jarabe simple'],['½ limón','Limón fresco en cuartos']],gar:'Rodela o drop de limón',tip:'Con vodka es Caipiroska, con ron Caipirísima, con Cynar Caipichofa.'},
+{n:'Alexander',c:6,k:'Digestivo',t:['batido'],tt:'Batido',g:['cocktail'],gt:'Copa cocktail',col:'#c9a27e',i:[[1,'Cognac'],[1,'Crema de cacao'],[1,'Crema de leche']],gar:'Canela en polvo',tip:'Con gin en vez de cognac es Gin Alexander.'},
+{n:'Ruso Blanco',c:6,k:'Digestivo',t:['batido'],tt:'Batido (licor de café directo al vaso)',g:['of'],gt:'Vaso old fashioned',col:'#d9c3a5',i:[[2,'Vodka'],[1,'Licor de café'],[1,'Crema de leche']],gar:'Sin garnish',tip:'La carta lo lista como Black Russian: sin crema es Ruso Negro y va directo al vaso. Licor de café sobre 3 hielos; vodka + crema batidos encima.'},
+{n:'Rusty Nail',c:6,k:'Digestivo',t:['directo'],tt:'Directo al vaso',g:['of'],gt:'Vaso old fashioned',col:'#c47f2a',i:[[1.5,'Whisky escocés'],[1,'Drambuie']],gar:'Twist de limón',tip:'Nunca clavos de olor dentro del vaso.'},
+{n:'Hanky Panky',c:7,k:'Aperitivo',t:['refrescado'],tt:'Refrescado o escanciado',g:['cocktail'],gt:'Copa cocktail',col:'#8e3a22',i:[[1.5,'Gin'],[1.5,'Vermouth rosso'],['1 cda bar','Fernet']],gar:'Twist de naranja',tip:'10 s revolviendo, copa muy fría.'},
+{n:'Godfather',c:7,k:'Digestivo',t:['directo'],tt:'Directo al vaso',g:['of'],gt:'Vaso corto',col:'#a8601f',i:[[1,'Whisky escocés'],[1,'Amaretto']],gar:'Twist de naranja',tip:'3 a 4 rocas de hielo, revolver y servir.'},
+{n:'Espresso Martini',c:7,k:'After dinner',t:['batido'],tt:'Batido, doble colado',g:['cocktail'],gt:'Copa cocktail',col:'#3a2418',i:[[1.5,'Vodka'],[.5,'Jarabe de goma'],[.5,'Licor de café'],[1,'Café espresso']],gar:'3 granos de café',tip:'Doble colado en copa muy fría.'},
+{n:'Penicillin',c:8,k:'All day cocktail',t:['batido'],tt:'Batido',g:['of'],gt:'Vaso old fashioned',col:'#e0b550',i:[[1.5,'Scotch whisky'],[2/3,'Jugo de limón'],[2/3,'Syrup de jengibre'],[1/3,'Whisky ahumado'],['1 cdta bar','Albúmina']],gar:'Candy de jengibre o trocito de jengibre fresco',tip:'Mucho hielo o un trozo de hielo cristalino.'},
+{n:'Moscow Mule',c:8,k:'Long drink',t:['directo'],tt:'Directo',g:['of','mug'],gt:'Vaso old fashioned o mug',col:'#e9dca0',i:[[1.5,'Vodka'],[4,'Ginger beer'],[1/3,'Jugo de limón'],['1','Rodela de limón']],gar:'Rodela de limón dentro',tip:'Mucho hielo roca, ginger beer al final y lento.'},
+{n:'Tom Collins',c:8,k:'All day cocktail',t:['directo'],tt:'Directo al vaso',g:['alto'],gt:'Vaso alto',col:'#eef3d8',i:[[1.5,'Gin'],[1,'Jugo de limón'],[.5,'Jarabe de goma'],['1 dash','Soda']],gar:'Una cereza y media luna de limón',tip:'Todo en el vaso alto, revolver y rellenar con hielo.'},
+{n:'Vaina Chilena',c:9,k:'After dinner',t:['batido'],tt:'Batido',g:['champanera'],gt:'Copa champañera',col:'#6b2a2a',i:[[1,'Tres Palos o pisco'],[1,'Oporto'],[1,'Licor crema de cacao'],['½','Yema de huevo'],['1 cdta bar','Jarabe de goma']],gar:'Pizca de canela molida',tip:'Puede ir en licuadora o coctelera.'},
+{n:'Rompe Olas',c:9,k:'All day cocktail',t:['batido'],tt:'Batido',g:['flauta'],gt:'Copa flauta',col:'#f2a07a',i:[[2,'Pisco transparente'],[2,'Jugo de piña'],[.5,'Campari'],[.5,'Jugo de limón'],[.5,'Jarabe de goma'],['1 cdta bar','Albúmina (opcional)']],gar:'Ramita de romero',tip:'La ficha dice copa flauta en Glass.'},
+{n:'Atacama Sunset',c:9,k:'All day cocktail',t:['batido'],tt:'Batido',g:['of'],gt:'Vaso old fashioned',col:'#f4b860',i:[[2,'Pisco transparente'],[.5,'Jugo de limón'],[.5,'Jugo de naranja'],[1,'Almíbar de romero']],gar:'Dúo de aceitunas sevillanas y semi crusta de sal',tip:'Mezcla y hielos al vaso con crusta de sal en el borde.'},
+{n:'Cosmopolitan',c:10,k:'All day cocktail',t:['batido'],tt:'Batido, doble colado',g:['cocktail'],gt:'Copa cocktail',col:'#e0577a',i:[[1.5,'Vodka'],[.75,'Cointreau o triple sec'],[.25,'Jugo de limón fresco'],[1,'Jugo de cranberry']],gar:'Twist de naranja dentro',tip:'Doble colado en copa fría.'},
+{n:'Bramble',c:10,k:'All day cocktail',t:['batido'],tt:'Batido',g:['of'],gt:'Vaso old fashioned',col:'#6d1d45',i:[[1.5,'Gin'],[1/3,'Jarabe de goma'],[.5,'Jugo de limón fresco'],[.5,'Syrup de mora']],gar:'Media luna de limón y mora',tip:'Syrup de mora en el vaso con hielo frappé; el resto batido y servido encima.'},
+{n:'Gimlet',c:10,k:'Pre dinner',t:['batido'],tt:'Batido, doble colado',g:['cocktail'],gt:'Copa cocktail',col:'#dff0c0',i:[[2,'Gin'],[1,'Jugo de limón'],[.5,'Jarabe de goma']],gar:'Twist de limón dentro',tip:'Doble colado en copa fría.'},
+{n:'Mai Tai',c:11,k:'Long drink',t:['batido'],tt:'Batido, doble colado',g:['of'],gt:'Vaso old fashioned',col:'#d98a3a',i:[[2,'Ron añejo'],[.75,'Jugo de limón fresco'],[.75,'Triple sec'],['1 cdta bar','Horchata']],gar:'Rodela de limón y ramito de menta',tip:'Servir en vaso corto lleno de hielo frappé.'},
+{n:'Piña Colada',c:11,k:'Long drink',t:['batido','licuado'],tt:'Batido o licuado',g:['fantasia','cocktail'],gt:'Copa fantasía (o cocktail)',col:'#f6edc8',i:[[1,'Ron blanco'],[3,'Jugo de piña'],[1,'Crema de coco']],gar:'Piña',tip:'Doble colado para que no pase hielo.'},
+{n:'Clover Club',c:11,k:'All day cocktail',t:['batido'],tt:'Batido, doble colado',g:['cocktail'],gt:'Copa cocktail',col:'#e88a9a',i:[[1,'Gin'],[1,'Vermouth seco'],[.5,'Jugo de limón'],['2 cdtas','Syrup de frambuesa'],['2 cdtas','Albúmina']],gar:'Twist de limón dentro',tip:'Doble colado en copa fría.'},
+{n:'French 75',c:12,k:'Sparkling cocktail',t:['batido'],tt:'Batido, prosecco encima',g:['cocktail'],gt:'Copa cocktail',col:'#f3e9b0',i:[[1,'Gin'],[.5,'Jugo de limón fresco'],[.5,'Jarabe de goma'],[2,'Prosecco']],gar:'Twist de limón',tip:'Todo batido menos el prosecco, que se agrega en la copa.'},
+{n:'Kir Royal',c:12,k:'Before dinner',t:['directo'],tt:'Directo',g:['flauta'],gt:'Copa flauta',col:'#9c2a4a',i:[[3,'Espumante'],[1/3,'Licor crema de cassis']],gar:'Sin garnish',tip:'Cassis primero, espumante encima. Con vino en vez de espumante es Kir.'},
+{n:'Sangría',c:12,k:'All day',t:['directo'],tt:'Directo al vaso',g:['borgona'],gt:'Copa Borgoña',col:'#7d1730',i:[[4,'Vino tinto'],[1,'Pisco o brandy'],[1,'Jugo de naranja'],['1 cdta bar','Syrup simple']],gar:'Manzana en cubos, media luna de naranja y limón, fruta de estación, hierba aromática',tip:'En pre batch, deja macerar la fruta.'}];
+C.forEach((d,ix)=>d.id=ix);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const FR=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾']];
+const oz=q=>{const w=Math.floor(q+1e-6),r=q-w;let f=FR.reduce((a,b)=>Math.abs(b[0]-r)<Math.abs(a[0]-r)?b:a)[1];return((w?w:'')+f||'0')+' oz'};
+const ml=q=>(Math.round(q*30*2)/2).toString().replace('.',',')+' ml';
+const cl=q=>(Math.round(q*3*2)/2).toString().replace('.',',')+' cl';
+const fullUnits=q=>`${oz(q)} · ${ml(q)} · ${cl(q)}`;
+const amt=x=>typeof x[0]==='number'?[oz(x[0]),ml(x[0])]:[esc(x[0]),''];
+const ingList=d=>`<ul class="ing">${d.i.map(x=>{const[a,b]=amt(x);return`<li><span class="oz">${a}</span><span class="ml">${b}</span><span>${esc(x[1])}</span></li>`}).join('')}</ul>`;
+const chips=d=>`<div class="chips">${d.t.map(t=>`<span class="chip">${T[t][0]} · ${T[t][1]}</span>`).join('')}<span class="chip g">${esc(d.gt)}</span></div>`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const VALS=[.25,1/3,.5,2/3,.75,1,1.5,2,2.5,3,4,6];
+const NONNUM=[...new Set(C.flatMap(d=>d.i.filter(x=>typeof x[0]!=='number').map(x=>x[0])))];
+function ingOptions(x){
+ if(typeof x[0]==='number'){
+  const near=VALS.filter(v=>Math.abs(v-x[0])>1e-6).sort((a,b)=>Math.abs(a-x[0])-Math.abs(b-x[0])).slice(0,6);
+  return shuffle([x[0],...shuffle(near).slice(0,3)]);
+ }
+ const near=NONNUM.filter(v=>v!==x[0]);
+ return shuffle([x[0],...shuffle(near).slice(0,3)]);
+}
+const ALLING=[...new Set(C.flatMap(d=>d.i.map(x=>x[1])))];
+const ALLGAR=[...new Set(C.map(d=>d.gar))];
+function convTable(){
+ $('#convtable').innerHTML=`<thead><tr><th>OZ</th><th>CC</th><th>ML</th><th>CL</th></tr></thead><tbody>${VALS.map(v=>`<tr><td>${oz(v)}</td><td>${ml(v).replace(' ml','')}</td><td>${ml(v)}</td><td>${cl(v)}</td></tr>`).join('')}</tbody>`;
+}
+// --- drink art v2: vidrio con volumen, líquido que se llena, hielo, espuma, burbujas y garnish dibujados ---
+let SID=0;
+const VB='-8 -16 76 100';
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixc=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const lite=(c,t)=>mixc(c,'#ffffff',t),dark=(c,t)=>mixc(c,'#000000',t);
+const r1=n=>Math.round(n*10)/10;
+function rng(s){let a=s>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function hwAt(g,y){const p=g.prof;if(y<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(y<=p[i][0]){const a=p[i-1],b=p[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])}return p[p.length-1][1]}
+// look de cada trago: espuma, hielo, burbujas, caña, borde, capas y guarniciones (clave = nombre)
+const VIS={
+'Pisco Sour':{foam:'#fbf6e4',gar:['bitter']},
+'Daiquiri':{gar:['wheel:lemon']},
+'Gin Tonic':{ice:'cubes',fizz:1,gar:['twist:lemon']},
+'Manhattan':{gar:['cherry']},
+'Dry Martini':{gar:['olives']},
+'Old Fashioned':{ice:'big',gar:['twist:orange']},
+'Mojito':{ice:'crushed',fizz:1,straw:1,gar:['mint']},
+'Mint Julep':{ice:'crushed',mound:1,straw:1,gar:['mint']},
+'Cynar Julep':{ice:'crushed',mound:1,straw:1,gar:['mint']},
+'Negroni':{ice:'big',gar:['half:orange']},
+'Americano':{ice:'cubes',fizz:1,gar:['half:orange']},
+'Spritz':{ice:'cubes',fizz:1,gar:['half:orange']},
+'Margarita':{rim:'salt',gar:['wheel:lime']},
+'Bloody Mary':{ice:'cubes',gar:['celery','half:lemon']},
+'Caipirinha':{ice:'crushed',chunks:1,gar:['wheel:lime']},
+'Alexander':{foam:'#efe0cb',gar:['cinnamon']},
+'Ruso Blanco':{ice:'cubes',col:'#4a2c1c',cap:['#f1e7d3',10]},
+'Rusty Nail':{ice:'big',gar:['twist:lemon']},
+'Hanky Panky':{gar:['twist:orange']},
+'Godfather':{ice:'big',gar:['twist:orange']},
+'Espresso Martini':{col:'#2a1810',foam:'#c9a57b',gar:['beans']},
+'Penicillin':{ice:'big',gar:['ginger']},
+'Moscow Mule':{glass:'mug',ice:'cubes',fizz:1,gar:['wheel:lime','mint']},
+'Tom Collins':{ice:'cubes',fizz:1,straw:1,gar:['cherry','half:lemon']},
+'Vaina Chilena':{foam:'#e9d7bb',gar:['cinnamon']},
+'Rompe Olas':{foam:'#fdeee6',gar:['rosemary']},
+'Atacama Sunset':{ice:'cubes',rim:'semi',gar:['olives']},
+'Cosmopolitan':{gar:['twist:orange']},
+'Bramble':{ice:'crushed',bot:'#4a1238',gar:['berry','half:lemon']},
+'Gimlet':{gar:['twist:lime']},
+'Mai Tai':{ice:'crushed',straw:1,gar:['wheel:lime','mint']},
+'Piña Colada':{foam:'#fbf3dc',straw:1,gar:['pine','cherry']},
+'Clover Club':{foam:'#fbe3e6',gar:['twist:lemon']},
+'French 75':{fizz:1,gar:['twist:lemon']},
+'Kir Royal':{fizz:1,top:'#efc3cf',bot:'#8a1c3d',gar:[]},
+'Sangría':{ice:'cubes',fruit:1,gar:['half:orange']}};
+const CIT={lemon:['#f2cf3c','#fbeb94','#d9ae1e'],lime:['#86bd45','#d2e89a','#5c962a'],orange:['#f28c2c','#fac07a','#d96a10']};
+const TW={lemon:'#f1cf3a',orange:'#f08a2a',lime:'#79b23a'};
+const wheel=(k,r)=>{const[f,l,rd]=CIT[k];let s='';for(let j=0;j<8;j++){const a=j*Math.PI/4;s+=`M0 0L${r1(Math.cos(a)*(r-1.9))} ${r1(Math.sin(a)*(r-1.9))}`}
+ return`<circle r="${r}" fill="${rd}"/><circle r="${r1(r-.9)}" fill="${l}"/><circle r="${r1(r-1.9)}" fill="${f}"/><path d="${s}" stroke="${l}" stroke-width=".8" stroke-linecap="round" fill="none"/><circle r="1" fill="${l}"/><circle cx="${r1(-r*.3)}" cy="${r1(-r*.35)}" r="${r1(r*.18)}" fill="#fff" fill-opacity=".5"/>`};
+const half=(k,r)=>{const[f,l,rd]=CIT[k];let s='';for(let j=0;j<=4;j++){const a=Math.PI+j*Math.PI/4;s+=`M0 0L${r1(Math.cos(a)*(r-1.9))} ${r1(Math.sin(a)*(r-1.9))}`}
+ const arc=q=>`M${-q} 0A${q} ${q} 0 0 1 ${q} 0Z`;
+ return`<path d="${arc(r)}" fill="${rd}"/><path d="${arc(r1(r-.9))}" fill="${l}"/><path d="${arc(r1(r-1.9))}" fill="${f}"/><path d="${s}" stroke="${l}" stroke-width=".8" stroke-linecap="round" fill="none"/>`};
+const twistP='M0 6C2 -8 14 -8 12 0C10 6 3 4 6 -2';
+const twist=c=>`<path d="${twistP}" fill="none" stroke="${dark(c,.22)}" stroke-width="3.4" stroke-linecap="round"/><path d="${twistP}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M2 -2C5 -6 9 -6 10 -3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7" stroke-linecap="round"/>`;
+const pick=(x1,y1,x2,y2)=>`<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="#d4b27a" stroke-width="1.1" stroke-linecap="round"/><line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke="#fff" stroke-opacity=".4" stroke-width=".4" stroke-linecap="round"/>`;
+const cherry=(x,y,r)=>`<path d="M${r1(x)} ${r1(y-r*.8)}q${r1(r*.6)} ${r1(-r*1.6)} ${r1(r*1.5)} ${r1(-r*2)}" fill="none" stroke="#4a6b2b" stroke-width="1" stroke-linecap="round"/><circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="#b0122b"/><path d="M${r1(x-r)} ${r1(y+.3)}a${r} ${r} 0 0 0 ${r*2} 0a${r} ${r*.55} 0 0 1 ${-r*2} 0Z" fill="#6e0a1a" fill-opacity=".55"/><circle cx="${r1(x-r*.35)}" cy="${r1(y-r*.4)}" r="${r1(r*.27)}" fill="#fff" fill-opacity=".7"/>`;
+const olive=(x,y,r)=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r}" ry="${r1(r*.85)}" fill="#6f8b2d" stroke="#4a6119" stroke-width=".6"/><circle cx="${r1(x+r*.5)}" cy="${r1(y)}" r="${r1(r*.36)}" fill="#c0392b"/><circle cx="${r1(x-r*.4)}" cy="${r1(y-r*.4)}" r="${r1(r*.2)}" fill="#fff" fill-opacity=".5"/>`;
+const leaf=(a,s,c)=>`<g transform="rotate(${a}) scale(${s})"><path d="M0 0C-4.4 -3 -4.6 -9.5 0 -13C4.6 -9.5 4.4 -3 0 0Z" fill="${c}"/><path d="M0 -1V-11M0 -4L-2.2 -6.5M0 -4L2.2 -6.5M0 -7.2L-1.8 -9M0 -7.2L1.8 -9" stroke="#fff" stroke-opacity=".35" stroke-width=".5" fill="none"/></g>`;
+const mint=s=>`<g transform="scale(${s})">${leaf(-52,.8,'#3c8a4b')}${leaf(52,.8,'#3c8a4b')}${leaf(-24,1,'#4f9d5a')}${leaf(24,1,'#4f9d5a')}${leaf(0,1.1,'#62b36c')}</g>`;
+const berry=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#43163f"/><g fill="#7a3a76"><circle cx="${x-1}" cy="${y-1}" r=".8"/><circle cx="${r1(x+1.1)}" cy="${r1(y-.6)}" r=".8"/><circle cx="${x}" cy="${r1(y+1.1)}" r=".8"/></g><circle cx="${r1(x-1.4)}" cy="${r1(y-1.6)}" r=".5" fill="#fff" fill-opacity=".7"/>`;
+const bean=(x,y,a)=>`<g transform="translate(${r1(x)} ${r1(y)}) rotate(${a})"><ellipse rx="3" ry="2" fill="#4a2c1a"/><path d="M-2.6 0Q0 -1.4 2.6 0" fill="none" stroke="#1c0f08" stroke-width=".7"/><ellipse cx="-.8" cy="-.9" rx="1" ry=".4" fill="#fff" fill-opacity=".35"/></g>`;
+const pine=()=>`<g transform="rotate(10)"><path d="M-7.5 0A7.5 7.5 0 0 1 7.5 0Z" fill="#f4cf55"/><path d="M-7.5 0A7.5 7.5 0 0 1 7.5 0" fill="none" stroke="#c8981c" stroke-width="1.2"/><path d="M-3.5 0V-5.5M0 0V-7M3.5 0V-5.5" stroke="#e5b33a" stroke-width=".7"/><path d="M-2.4 -7.2L-5 -15L-.6 -9.2L0 -16.5L1.4 -9L5 -14.5L2.6 -7Z" fill="#4f9d5a"/></g>`;
+const celery=(x1,y1,x2,y2)=>`<path d="M${r1(x1)} ${r1(y1)}L${r1(x2)} ${r1(y2)}" stroke="#6ca247" stroke-width="3.8" stroke-linecap="round"/><path d="M${r1(x1-.7)} ${r1(y1)}L${r1(x2-.7)} ${r1(y2)}" stroke="#a9d27c" stroke-width="1.2" stroke-linecap="round"/><g fill="#7fb85a"><ellipse cx="${r1(x2-2.2)}" cy="${r1(y2-1.5)}" rx="2.4" ry="1.5" transform="rotate(-40 ${r1(x2-2.2)} ${r1(y2-1.5)})"/><ellipse cx="${r1(x2+2.2)}" cy="${r1(y2-2)}" rx="2.4" ry="1.5" transform="rotate(40 ${r1(x2+2.2)} ${r1(y2-2)})"/><ellipse cx="${r1(x2)}" cy="${r1(y2-3)}" rx="1.5" ry="2.4"/></g>`;
+const rosemary=(x1,y1,x2,y2)=>{let s=`<path d="M${r1(x1)} ${r1(y1)}L${r1(x2)} ${r1(y2)}" stroke="#4b7a3a" stroke-width="1" stroke-linecap="round"/>`;for(let t=.2;t<=1.01;t+=.1){const x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;s+=`<path d="M${r1(x)} ${r1(y)}l-3.6 -2M${r1(x)} ${r1(y)}l3.6 -2" stroke="#5b9147" stroke-width=".9" stroke-linecap="round"/>`}return s};
+const ginger=()=>`<g transform="rotate(14)"><rect x="-5.5" y="-3.2" width="11" height="6.4" rx="2.6" fill="#d9962e" stroke="#a96d14" stroke-width=".7"/><g fill="#fff3d0" fill-opacity=".85"><circle cx="-3" cy="-1" r=".6"/><circle cx="-.5" cy="1.2" r=".6"/><circle cx="2.4" cy="-.9" r=".6"/><circle cx="3.6" cy="1.3" r=".5"/><circle cx="-3.6" cy="1.6" r=".5"/></g></g>`;
+const cube=(x,y,s,a,i)=>`<g class="ice" style="--i:${i}"><g class="bob" style="--i:${i}"><g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(a)})"><rect x="${r1(-s/2)}" y="${r1(-s/2)}" width="${s}" height="${s}" rx="${r1(s*.16)}" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/><path d="M${r1(-s/2+1.6)} ${r1(s/2-2.2)}V${r1(-s/2+1.6)}H${r1(s/2-2.2)}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width=".7" stroke-linecap="round"/></g></g></g>`;
+const chip=(x,y,s,a,o,i)=>`<g class="ice" style="--i:${i}"><rect transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(a)})" x="${r1(-s/2)}" y="${r1(-s*.4)}" width="${r1(s)}" height="${r1(s*.8)}" rx=".6" fill="#fff" fill-opacity="${r1(o)}" stroke="#fff" stroke-opacity=".5" stroke-width=".3"/></g>`;
+function drinkSVG(d,o={}){
+ const V=VIS[d.n]||{},gid=o.glass||V.glass||d.g[0],g=G[gid][2],id='dg'+(SID++);
+ const full=o.decor!==false,gar=o.garnish!==false,anim=!!o.anim;
+ const lvl=o.level??1,from=o.from??lvl;
+ const{cx,top,lt,lb}=g,hw0=hwAt(g,top),ry=Math.min(3.4,Math.max(1.6,hw0*.12));
+ const col=V.col||d.col,ctop=V.top||lite(col,.16),cbot=V.bot||dark(col,.16);
+ const rnd=rng([...d.n].reduce((s,ch)=>(s*31+ch.charCodeAt(0))|0,7));
+ const T=x=>r1((1-x)*(lb-lt)),rises=anim&&Math.abs(from-lvl)>.001;
+ const hwL=hwAt(g,lt),hwM=hwAt(g,(lt+lb)/2);
+ let defs=`<clipPath id="${id}c"><path d="${g.cl}"/></clipPath><linearGradient id="${id}l" gradientUnits="userSpaceOnUse" x1="0" y1="${lt}" x2="0" y2="${lb}"><stop offset="0" stop-color="${ctop}"/><stop offset="1" stop-color="${cbot}"/></linearGradient><linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="${r1(cx-hwM)}" y1="0" x2="${r1(cx+hwM)}" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".24"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".68" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>`;
+ // líquido (se mueve como un bloque al llenarse)
+ let liq=`<rect x="-12" y="${lt}" width="84" height="${r1(lb-lt+6)}" fill="url(#${id}l)"/>`;
+ if(full&&V.cap){const[cc,ch]=V.cap;defs+=`<linearGradient id="${id}k" gradientUnits="userSpaceOnUse" x1="0" y1="${lt+ch}" x2="0" y2="${lt+ch+4}"><stop offset="0" stop-color="${cc}"/><stop offset="1" stop-color="${cc}" stop-opacity="0"/></linearGradient>`;liq+=`<rect x="-12" y="${lt}" width="84" height="${ch}" fill="${cc}"/><rect x="-12" y="${lt+ch}" width="84" height="4" fill="url(#${id}k)"/>`}
+ liq+=`<rect x="-12" y="${lt}" width="84" height="${r1(lb-lt+6)}" fill="url(#${id}s)"/>`;
+ const foam=full&&V.foam;
+ if(!foam)liq+=`<ellipse cx="${cx}" cy="${lt}" rx="${r1(hwL-.4)}" ry="${r1(Math.max(1.2,hwL*.1))}" fill="${lite(ctop,.5)}" fill-opacity=".55"/>`;
+ if(foam){const X0=cx-hwL-3,X1=cx+hwL+3;let p=`M${r1(X0)} ${lt+3}L${r1(X0)} ${lt-2}`;for(let x=X0;x<X1-.1;x+=4.4)p+=`Q${r1(x+2.2)} ${lt-5.6} ${r1(x+4.4)} ${lt-2}`;p+=`L${r1(X1+1)} ${lt+3}Z`;
+  let bb='';for(let k=0;k<6;k++)bb+=`<circle cx="${r1(cx+(rnd()*2-1)*(hwL-2))}" cy="${r1(lt-1.5+rnd()*2)}" r="${r1(.4+rnd()*.5)}"/>`;
+  liq+=`<g class="foam"><path d="${p}" fill="${V.foam}"/><rect x="${r1(X0)}" y="${lt+1.2}" width="${r1(X1-X0+2)}" height="1.8" fill="${dark(V.foam,.12)}" fill-opacity=".5"/><g fill="#fff" fill-opacity=".65">${bb}</g></g>`}
+ let fz='';
+ if(full&&V.fizz){const flute=gid==='flauta',n=flute?9:11;for(let k=0;k<n;k++){const y0=lb-3-rnd()*3,h=hwAt(g,y0)-2.5,x=flute?cx+(rnd()-.5)*4:cx+(rnd()*2-1)*h,rr=r1(.6+rnd()*.8),dist=r1(-(y0-lt-2)*(.55+rnd()*.4));const cy=anim?y0:lt+2+rnd()*(lb-lt-5);fz+=`<circle class="bub" cx="${r1(x)}" cy="${r1(cy)}" r="${rr}" fill="#fff" fill-opacity=".8" style="--h:${dist}px;--t:${r1(2+rnd()*2)}s;--d:${r1(rnd()*-3)}s"/>`}}
+ const liqG=`<g class="liq${rises?' rise':''}" style="--f:${T(from)}px;--t:${T(lvl)}px;transform:translateY(var(--t))">${liq}${fz}</g>`;
+ // hielo, fruta
+ let ice='',mound='';
+ if(full&&V.ice==='big'){const s=r1(hwL*.95);ice+=cube(cx,lt+s*.35,s,-4,0)}
+ if(full&&V.ice==='cubes'){const s=r1(Math.min(10,Math.max(6.5,hwL*.5)));let i=0;for(let y=lt+s*.35;y<lb-s*.35;y+=s*.92){const h=hwAt(g,y)-1,n=Math.max(1,Math.floor(h*2/(s*1.02))),x0=cx-(n-1)*s*.52;for(let k=0;k<n;k++)ice+=cube(x0+k*s*1.04+(rnd()-.5)*1.6,y+(rnd()-.5)*1.4,s,(rnd()-.5)*30,i++)}}
+ if(full&&V.ice==='crushed'){const N=Math.round((lb-lt)*hwM*2/17);for(let k=0;k<N;k++){const y=lt-1+rnd()*(lb-lt),h=hwAt(g,y)-1.4;ice+=chip(cx+(rnd()*2-1)*h,y,2.2+rnd()*2.2,rnd()*180,.45+rnd()*.4,k%9)}
+  const ap=V.mound?8.5:3.2,M=V.mound?26:10;for(let k=0;k<M;k++){const dx=(rnd()*2-1)*(hwL-1.5),y=lt+1.5-rnd()*ap*(1-Math.pow(dx/hwL,2));mound+=chip(cx+dx,y,2.4+rnd()*2.4,rnd()*180,.6+rnd()*.35,k%9)}}
+ if(full&&V.fruit){ice+=`<g class="ice" style="--i:2"><g transform="translate(${cx-7} ${lt+6}) rotate(-14)">${wheel('orange',5.2)}</g></g><g class="ice" style="--i:4"><g transform="translate(${cx+8} ${lt+13}) rotate(20)">${wheel('lemon',4.4)}</g></g>`;
+  [[-9,16],[2,9],[9,4],[-2,21],[7,24]].forEach(([dx,dy],k)=>{ice+=`<g class="ice" style="--i:${k}"><rect transform="translate(${cx+dx} ${lt+dy}) rotate(${k*23})" x="-2" y="-2" width="4" height="4" rx=".6" fill="#f4e7a6" stroke="#cdb35a" stroke-width=".5"/></g>`})}
+ if(full&&V.chunks){[[-8,10,10],[6,6,-30],[-1,18,60],[9,16,-10]].forEach(([dx,dy,a],k)=>{ice+=`<g class="ice" style="--i:${k}"><g transform="translate(${cx+dx} ${lt+dy}) rotate(${a})"><path d="M0 0L7 2L3.5 7.5Z" fill="#a7cc4c" stroke="#5f9a2a" stroke-width=".7" stroke-linejoin="round"/><path d="M1.5 2.2L5.2 3.2" stroke="#d7eaa0" stroke-width=".6"/></g></g>`})}
+ // cobre / plata (mug y julep)
+ let metal='',handle='';
+ if(g.metal){const cs=g.metal==='copper'?['#8f4a1f','#d98a4c','#f3bd88','#c9733a','#86441c']:['#8794a0','#dbe3e8','#f7fafb','#c3ced5','#85929c'];
+  defs+=`<linearGradient id="${id}m" gradientUnits="userSpaceOnUse" x1="${r1(cx-hw0)}" y1="0" x2="${r1(cx+hw0)}" y2="0">${cs.map((c,k)=>`<stop offset="${[0,.25,.42,.72,1][k]}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  metal=`<path d="${g.bowl}" fill="url(#${id}m)" fill-opacity="${g.metal==='copper'?.68:.56}"/>`;
+  if(g.metal==='silver'){let fr='';for(let k=0;k<26;k++){const y=top+3+rnd()*(lb-top-6);fr+=`<circle cx="${r1(cx+(rnd()*2-1)*(hwAt(g,y)-2))}" cy="${r1(y)}" r="${r1(.3+rnd()*.5)}"/>`}metal+=`<g fill="#fff" fill-opacity=".65">${fr}</g>`}
+  metal+=`<ellipse cx="${cx}" cy="${top}" rx="${hw0}" ry="${r1(ry)}" fill="${g.metal==='copper'?'#5b2c10':'#6f7c85'}" fill-opacity=".5"/>`;
+  if(g.handle)handle=`<path d="${g.handle}" fill="none" stroke="#a85a24" stroke-width="4.4" stroke-linecap="round"/><path d="${g.handle}" fill="none" stroke="#eaa86e" stroke-width="1.2" stroke-linecap="round" transform="translate(-.6 -.6)"/>`}
+ // brillos y bordes del vidrio
+ const y0=top+3,y1=g.stem?lb-4:lb-6,L=[],R=[];for(let k=0;k<=8;k++){const y=y0+(y1-y0)*k/8;L.push(`${r1(cx-hwAt(g,y)+2.6)} ${r1(y)}`);R.push(`${r1(cx+hwAt(g,y)-2.2)} ${r1(y)}`)}
+ let glassFx=`<path d="M${L.join('L')}" fill="none" stroke="#fff" stroke-opacity="${g.metal?.3:.5}" stroke-width="1.5" stroke-linecap="round"/><path d="M${R.join('L')}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".8" stroke-linecap="round"/>`;
+ if(g.bot){const a=hwAt(g,lb),b=hwAt(g,g.bot);glassFx=`<path d="M${r1(cx-a)} ${lb}L${r1(cx+a)} ${lb}L${r1(cx+b)} ${g.bot}L${r1(cx-b)} ${g.bot}Z" fill="#fff" fill-opacity=".3"/><path d="M${r1(cx-a)} ${lb}L${r1(cx+a)} ${lb}" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/>`+glassFx}
+ const outline=`<path d="${g.bowl}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`+(g.stem?`<path d="${g.stem}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="${g.foot[0]}" cy="${g.foot[1]}" rx="${g.foot[2]}" ry="2.2" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6"/>`:'')+`<ellipse cx="${cx}" cy="${top}" rx="${hw0}" ry="${r1(ry)}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity=".7"/>`;
+ // borde de sal, caña y garnish
+ let top2='';
+ if(gar&&V.rim){const d1=V.rim==='semi'?`M${cx-hw0} ${top}A${hw0} ${r1(ry)} 0 0 0 ${cx+hw0} ${top}`:`M${cx-hw0} ${top}A${hw0} ${r1(ry)} 0 0 0 ${cx+hw0} ${top}A${hw0} ${r1(ry)} 0 0 0 ${cx-hw0} ${top}`;
+  top2+=`<path d="${d1}" fill="none" stroke="#9fb0bd" stroke-opacity=".55" stroke-width="2.6" stroke-dasharray=".1 2" stroke-linecap="round" transform="translate(0 .6)"/><path d="${d1}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray=".1 2" stroke-linecap="round"/>`}
+ top2+=mound;
+ let gi=0;const put=(inner,x,y,rot=0)=>`<g class="gar" style="--i:${gi++}"><g transform="translate(${r1(x)} ${r1(y)}) rotate(${rot})">${inner}</g></g>`;
+ if(gar&&V.straw){const ex=cx+Math.min(12,hw0*.8);top2+=put(`<path d="M${cx+3} ${r1(lb-10)}L${r1(ex)} ${r1(Math.max(top-17,-14))}" stroke="#35BDB7" stroke-width="2.6" stroke-linecap="round"/><path d="M${cx+3} ${r1(lb-10)}L${r1(ex)} ${r1(Math.max(top-17,-14))}" stroke="#fff" stroke-opacity=".8" stroke-width="2.6" stroke-dasharray="2.2 3.4"/>`,0,0)}
+ if(gar)(V.gar||[]).forEach((k,j)=>{const[kind,arg]=k.split(':'),x=j%2?cx-hw0*.5:cx+hw0*.5;
+  if(kind==='wheel'){const r=r1(Math.min(8,Math.max(5,hw0*.34)));top2+=put(wheel(arg,r),x,top-r*.45,-14)}
+  if(kind==='half'){const r=r1(Math.min(8,Math.max(5,hw0*.36)));top2+=put(half(arg,r),x,top+.8,12)}
+  if(kind==='twist'){const sc=Math.min(1.2,Math.max(.8,hw0/18));top2+=put(`<g transform="scale(${r1(sc)})">${twist(TW[arg])}</g>`,x-5,top-2,-8)}
+  if(kind==='cherry'){const x2=cx+hw0*.22,y2=lt+1;top2+=put(pick(cx-hw0*.72,top-10,x2,y2)+cherry(x2,y2,3.6),0,0)}
+  if(kind==='olives'){const p1=[cx-hw0*.8,top-7],p2=[cx+hw0*.3,lt+9],at=t=>[p1[0]+(p2[0]-p1[0])*t,p1[1]+(p2[1]-p1[1])*t],a=at(.72),b=at(.9);top2+=put(pick(p1[0],p1[1],p2[0],p2[1])+olive(a[0],a[1],3.7)+olive(b[0],b[1],3.7),0,0)}
+  if(kind==='mint')top2+=put(mint(r1(Math.min(1.25,Math.max(.8,hw0/16)))),cx+hw0*.15,top+1)
+  if(kind==='celery')top2+=put(celery(cx+hw0*.35,lb-14,cx+hw0*.6,Math.max(top-15,-12)),0,0)
+  if(kind==='pine')top2+=put(pine(),cx+hw0*.5,top+.5)
+  if(kind==='berry')top2+=put(berry(-3.2,0)+berry(3.2,.6)+berry(0,-3.4)+leaf(40,.55,'#4f9d5a'),cx-hw0*.4,top-1.5)
+  if(kind==='beans')top2+=put(bean(cx-5,lt-1.5,-20)+bean(cx+.5,lt-2.6,15)+bean(cx+6,lt-1.2,-35),0,0)
+  if(kind==='cinnamon'){let s='';for(let q=0;q<16;q++)s+=`<circle cx="${r1(cx+(rnd()*2-1)*(hwL-3))}" cy="${r1(lt-3.2+rnd()*3)}" r="${r1(.5+rnd()*.4)}"/>`;top2+=put(`<g fill="#8a5530">${s}</g>`,0,0)}
+  if(kind==='bitter')top2+=put(`<path d="M${cx-6} ${lt-2.4}Q${cx} ${lt-4.6} ${cx+6} ${lt-2.4}" stroke="#7a2418" fill="none" stroke-width=".7"/><g fill="#7a2418"><circle cx="${cx-5}" cy="${lt-2.6}" r="1.2"/><circle cx="${cx}" cy="${lt-3.4}" r="1.2"/><circle cx="${cx+5}" cy="${lt-2.6}" r="1.2"/></g>`,0,0)
+  if(kind==='rosemary')top2+=put(rosemary(cx-1,lt-1,cx+hw0*.55,top-14),0,0)
+  if(kind==='ginger')top2+=put(ginger(),cx+hw0*.5,top-1)});
+ return`<svg class="${anim?'an':''}" viewBox="${VB}" aria-hidden="true"><defs>${defs}</defs><path d="${g.bowl}" fill="currentColor" fill-opacity=".07"/><g clip-path="url(#${id}c)">${liqG}${ice}</g>${metal}${glassFx}${outline}${handle}${top2}</svg>`;
+}
+function silhouette(gid){return`<svg viewBox="${VB}" aria-hidden="true"><path d="${G[gid][1]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+const PLACEHOLDER=`<svg viewBox="${VB}" aria-hidden="true"><path d="M10 10 L50 10 L46 70 L14 70 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" stroke-linejoin="round"/></svg>`;
+function shelfIcon(d){const l=lv(d.id);return l===0?silhouette(d.g[0]):drinkSVG(d,{garnish:l>=2})}
+let S={lv:{},hist:[],fail:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('c36')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('c36',JSON.stringify(S))}catch(e){}stats()};
+const lv=id=>S.lv[id]||0;
+const $=s=>document.querySelector(s);
+function stats(){
+ $('#sDom').textContent=C.filter(d=>lv(d.id)>=2).length;
+ const h=S.hist;$('#sLast').textContent=h.length?h[h.length-1]+'%':'–';$('#sBest').textContent=h.length?Math.max(...h)+'%':'–';
+ let o='';for(let c=1;c<=12;c++){o+=`<div class="col">${C.filter(d=>d.c===c).map(d=>`<button class="gl" data-id="${d.id}" title="${esc(d.n)}">${shelfIcon(d)}</button>`).join('')}<span class="num">${c}</span></div>`}
+ $('#shelf').innerHTML=o;
+}
+// tabs
+function view(v){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));['carta','quiz','examen'].forEach(x=>$('#v-'+x).hidden=x!==v);if(v==='quiz'&&!Q.ids.length)buildQ();if(v==='examen')renderEx()}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;view('quiz');deckSel.value='all';buildQ();Q.i=Q.ids.indexOf(+b.dataset.id);newQ()});
+// carta
+let grp='clase';
+function carta(){
+ const q=$('#q').value.trim().toLowerCase();
+ const list=C.filter(d=>!q||(d.n+' '+d.i.map(x=>x[1]).join(' ')).toLowerCase().includes(q));
+ let groups=[];
+ if(grp==='clase')for(let c=1;c<=12;c++)groups.push(['Clase '+c,list.filter(d=>d.c===c)]);
+ if(grp==='tec')Object.keys(T).forEach(t=>groups.push([T[t][0]+' ('+T[t][1]+')',list.filter(d=>d.t[0]===t)]));
+ if(grp==='vaso')Object.keys(G).forEach(g=>groups.push([G[g][0],list.filter(d=>d.g[0]===g)]));
+ groups=groups.filter(g=>g[1].length);
+ $('#carta').innerHTML=groups.length?groups.map(([h,ds])=>`<div class="group"><h2>${h} <small>${ds.length} ${ds.length>1?'cócteles':'cóctel'}</small></h2><div class="grid">${ds.map(d=>`<article class="card" style="border-left-color:${d.col}"><div class="pic">${drinkSVG(d)}</div><h3>${esc(d.n)}</h3><div class="meta">Clase ${d.c} · ${esc(d.k)}</div>${chips(d)}${ingList(d)}<p class="extra"><b>Garnish:</b> ${esc(d.gar)}<br><b>Técnica:</b> ${esc(d.tt)}. ${esc(d.tip)}</p></article>`).join('')}</div></div>`).join(''):'<p>Nada coincide con esa búsqueda.</p>';
+}
+$('#grp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;document.querySelectorAll('#grp button').forEach(x=>x.setAttribute('aria-pressed',x===b));carta()});
+$('#q').addEventListener('input',carta);
+$('#hideAmt').addEventListener('change',e=>document.body.classList.toggle('hide',e.target.checked));
+$('#carta').addEventListener('click',e=>{const li=e.target.closest('.ing li');if(li)li.classList.toggle('show')});
+// quiz (tarjetas + medidas fusionadas)
+const deckSel=$('#deck');
+deckSel.innerHTML='<option value="all">Los 36</option><option value="weak">No dominados</option><option value="fail">Fallados del último examen</option>'+Array.from({length:12},(_,i)=>`<option value="c${i+1}">Clase ${i+1}</option>`).join('');
+const Q={ids:[],i:0,stage:'ask',pick:null,opts:null,k:null};
+function buildQ(){
+ const v=deckSel.value;let d=C;
+ if(v==='weak')d=C.filter(x=>lv(x.id)<2);
+ if(v==='fail')d=C.filter(x=>(S.fail||[]).includes(x.id));
+ if(v[0]==='c')d=C.filter(x=>x.c===+v.slice(1));
+ Q.ids=d.map(x=>x.id);Q.i=0;newQ();
+}
+function genQuestion(){
+ const d=C[Q.ids[Q.i]];
+ const rows=d.i.map((x,k)=>k).filter(k=>typeof d.i[k][0]==='number');
+ Q.k=rows[Math.floor(Math.random()*rows.length)];
+ Q.opts=ingOptions(d.i[Q.k]);
+ Q.stage='ask';Q.pick=null;
+}
+function newQ(){
+ if(!Q.ids.length){renderQ();return}
+ Q.i=(Q.i+Q.ids.length)%Q.ids.length;
+ genQuestion();
+ renderQ();
+}
+function refreshQ(){if(!Q.ids.length)return;genQuestion();renderQ()}
+function renderQ(){
+ const el=$('#quiz');
+ if(!Q.ids.length){el.innerHTML='<p class="meta">'+(deckSel.value==='fail'?'Aún no tienes fallados de un examen.':'¡Todo dominado aquí!')+'</p>';$('#qcount').textContent='';return}
+ const d=C[Q.ids[Q.i]];
+ $('#qcount').textContent=`${Q.i+1} de ${Q.ids.length} · nivel ${lv(d.id)} de 3`;
+ if(Q.stage==='ask'){
+  const x=d.i[Q.k];
+  el.innerHTML=`<div class="meta" style="text-align:center">Clase ${d.c}</div><div class="big">${esc(d.n)}</div><h4 style="text-align:center">¿Cuánto ${esc(x[1].toLowerCase())}?</h4><div class="opts">${Q.opts.map((v,j)=>{let c='';if(Q.pick!==null){if(Math.abs(v-x[0])<1e-6)c='right';else if(j===Q.pick)c='wrong'}return`<button class="opt ${c}" data-j="${j}" aria-pressed="${Q.pick===j}" ${Q.pick!==null?'disabled':''}><span class="sora" style="font-weight:600">${oz(v)}</span><small>${ml(v)} · ${cl(v)}</small></button>`}).join('')}</div>${Q.pick!==null?`<div class="qa"><button class="btn pri" id="qReveal">Ver ficha completa</button></div>`:''}`;
+ }else{
+  el.innerHTML=`<div class="bhead"><div class="pic">${drinkSVG(d,{anim:1})}</div><div><h3>${esc(d.n)}</h3><div class="meta">Clase ${d.c} · ${esc(d.k)}</div></div></div>${chips(d)}${ingList(d)}<p class="extra"><b>Garnish:</b> ${esc(d.gar)}<br><b>Técnica:</b> ${esc(d.tt)}. ${esc(d.tip)}</p><div class="rate"><button class="btn" id="qAgain">Repasar otra vez</button><button class="btn pri" id="qKnow">Siguiente</button></div>`;
+ }
+}
+$('#quiz').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=C[Q.ids[Q.i]];
+ if(b.dataset.j!==undefined&&Q.pick===null){Q.pick=+b.dataset.j;renderQ();return}
+ if(b.id==='qReveal'){Q.stage='rev';renderQ();return}
+ if(b.id==='qKnow'){S.lv[d.id]=Math.min(3,lv(d.id)+1);save();Q.i++;newQ();return}
+ if(b.id==='qAgain'){S.lv[d.id]=0;save();Q.i++;newQ();return}
+});
+$('#shuf').addEventListener('click',()=>{shuffle(Q.ids);Q.i=0;newQ()});
+$('#qRefresh').addEventListener('click',refreshQ);
+deckSel.addEventListener('change',buildQ);
+// examen (hoja oficial: trago al centro, campos en listas desplegables)
+const TK=Object.keys(T),GK=Object.keys(G);
+let E=null;
+function newCur(d){
+ const correct=d.i.map(x=>x[1]);
+ const pool=ALLING.filter(n=>!correct.includes(n));
+ const distractN=Math.min(4,Math.max(2,correct.length));
+ const bank=shuffle([...correct,...shuffle(pool.slice()).slice(0,distractN)]);
+ const nums=[...new Set([...VALS,...d.i.filter(x=>typeof x[0]==='number').map(x=>x[0])])].sort((a,b)=>a-b),strs=[...new Set([...d.i.filter(x=>typeof x[0]!=='number').map(x=>x[0]),...shuffle(NONNUM.filter(v=>!d.i.some(x=>x[0]===v))).slice(0,3)])].sort((a,b)=>a.localeCompare(b,'es')),amts=[...nums,...strs],rowAmt=d.i.map(()=>amts);
+ const garPool=ALLGAR.filter(g=>g!==d.gar);
+ const garBank=shuffle([d.gar,...shuffle(garPool.slice()).slice(0,3)]);
+ return{t:null,g:null,rev:false,bank,ingPick:d.i.map(()=>null),amtPick:d.i.map(()=>null),rowAmt,garBank,garPick:null,warn:null};
+}
+function grade(d,u){
+ const used=new Set(),fmt=x=>typeof x[0]==='number'?fullUnits(x[0]):esc(x[0]);
+ const same=(v,x)=>v!=null&&(typeof x[0]==='number'?typeof v==='number'&&Math.abs(v-x[0])<1e-6:v===x[0]);
+ const rows=d.i.map((_,k)=>{
+  const ip=u.ingPick[k];
+  if(ip==null)return{ok:false,msg:'Fila sin completar'};
+  const name=u.bank[ip],j=d.i.findIndex((x,q)=>x[1]===name&&!used.has(q));
+  if(j<0)return{ok:false,msg:d.i.some(x=>x[1]===name)?esc(name)+' ya estaba en otra fila':esc(name)+' no lleva este trago'};
+  used.add(j);
+  const ap=u.amtPick[k],ok=same(ap==null?null:u.rowAmt[k][ap],d.i[j]);
+  return{ok,msg:esc(name)+': '+fmt(d.i[j])};
+ });
+ return{rows,ok:rows.filter(r=>r.ok).length,missing:d.i.filter((x,q)=>!used.has(q)).map(x=>esc(x[1])+': '+fmt(x))};
+}
+function startEx(ids){E={ids:ids||shuffle(C.map(d=>d.id)).slice(0,20),i:0,a:[]};E.cur=newCur(C[E.ids[0]]);renderEx()}
+function renderEx(){
+ const ex=$('#ex');
+ if(!E){ex.innerHTML=`<div class="q" style="max-width:680px;margin:0 auto"><div class="big sora">Simulacro de examen</div><p>20 cócteles al azar de los 36, como en la prueba. El trago queda al centro y tú completas técnica, cristalería, cada ingrediente con su medida y el garnish desde las listas desplegables. Al confirmar ves la corrección y el trago armado frente a ti.</p><p class="meta">Puntaje por cóctel: técnica 1, vaso 1, ingredientes 2 (proporcional) y garnish 1, sobre 100 en total. El orden de los ingredientes no se evalúa: cuenta que cada ingrediente y su medida sean correctos. Si no te gusta el trago que te toca, puedes cambiarlo antes de confirmar.</p><div class="qa"><button class="btn pri" id="exGo">Empezar</button></div></div>`;return}
+ if(E.i>=E.ids.length)return resEx();
+ const d=C[E.ids[E.i]],u=E.cur,rv=u.rev;
+ const totalFields=3+d.i.length*2;
+ const filled=(u.t?1:0)+(u.g?1:0)+(u.garPick!=null?1:0)+u.ingPick.filter(v=>v!=null).length+u.amtPick.filter(v=>v!=null).length;
+ const frac=filled/totalFields;
+ const lvl=rv?1:.16+.54*frac;const art=!u.g?PLACEHOLDER:(rv?drinkSVG(d,{anim:1,level:1,from:u.lv0??0}):drinkSVG(d,{glass:u.g,level:lvl,from:u.lv0??0,anim:1,decor:false,garnish:false}));u.lv0=u.g?lvl:0;
+ const artCls=rv?(d.g.includes(u.g)?'ok':'bad'):'';
+ const techFld=`<label class="fld">Técnica<select id="e2t" ${rv?'disabled':''}><option value="">—</option>${TK.map(t=>`<option value="${t}" ${u.t===t?'selected':''}>${T[t][0]}</option>`).join('')}</select></label>${rv?`<p class="verdict ${d.t.includes(u.t)?'ok':'no'}">${d.t.includes(u.t)?'Correcto':'Era'}: ${esc(d.tt)}</p>`:''}`;
+ const glassFld=`<label class="fld">Cristalería<select id="e2g" ${rv?'disabled':''}><option value="">—</option>${GK.map(g=>`<option value="${g}" ${u.g===g?'selected':''}>${G[g][0]}</option>`).join('')}</select></label>${rv?`<p class="verdict ${d.g.includes(u.g)?'ok':'no'}">${d.g.includes(u.g)?'Correcto':'Era'}: ${esc(d.gt)}</p>`:''}`;
+ const garFld=`<label class="fld">Garnish<select id="e2gar" ${rv?'disabled':''}><option value="">—</option>${u.garBank.map((g,j)=>`<option value="${j}" ${u.garPick===j?'selected':''}>${esc(g)}</option>`).join('')}</select></label>${rv?`<p class="verdict ${u.garBank[u.garPick]===d.gar?'ok':'no'}">${u.garBank[u.garPick]===d.gar?'Correcto':'Era'}: ${esc(d.gar)}</p>`:''}`;
+ const gr=rv?grade(d,u):null;
+ const ingRows=d.i.map((_,k)=>{
+  const ip=u.ingPick[k],ap=u.amtPick[k];
+  return`<div class="ingrow"><div class="fld pair"><select data-rk="${k}" class="e2ing" ${rv?'disabled':''}><option value="">Ingrediente ${k+1}</option>${u.bank.map((n,j)=>`<option value="${j}" ${ip===j?'selected':''}>${esc(n)}</option>`).join('')}</select><select data-rk="${k}" class="e2amt" ${rv?'disabled':''}><option value="">Medida</option>${u.rowAmt[k].map((v,j)=>`<option value="${j}" ${ap===j?'selected':''}>${typeof v==='number'?oz(v)+' / '+ml(v):esc(v)}</option>`).join('')}</select></div>${rv?`<p class="verdict ${gr.rows[k].ok?'ok':'no'}">${gr.rows[k].msg}</p>`:''}</div>`;
+ }).join('')+(rv&&gr.missing.length?`<div class="ingrow"><p class="meta" style="margin:0 0 4px">Te faltó:</p>${gr.missing.map(m=>`<p class="verdict no" style="margin:2px 0">${m}</p>`).join('')}</div>`:'');
+ ex.innerHTML=`<div class="q"><div class="qn"><span>Cóctel ${E.i+1} de ${E.ids.length}</span><span>Clase ${d.c}</span></div><div class="prog"><i style="width:${E.i/E.ids.length*100}%"></i></div>
+ <div class="ex2">
+  <div class="side">${techFld}${glassFld}</div>
+  <div class="center"><div class="artbox ${artCls}">${art}</div><div class="big">${esc(d.n)}</div></div>
+  <div class="side">${garFld}<div>${ingRows}</div></div>
+ </div>
+ <div class="qa">${rv?`<button class="btn pri" id="exNext">${E.i+1<E.ids.length?'Siguiente cóctel':'Ver resultado'}</button>`:`<button class="btn" id="exReset">Actualizar</button><button class="btn" id="exSwap">Cambiar de trago</button><button class="btn pri" id="exRev">Confirmar respuesta</button>`}</div>
+ ${(!rv&&u.warn)?`<p class="verdict no" style="text-align:right">${esc(u.warn)}</p>`:''}</div>`;
+}
+function resEx(){
+ const pts=E.a.reduce((s,a)=>s+a.p,0),max=E.a.length*5,pc=Math.round(pts/max*100);
+ if(!E.saved){S.hist.push(pc);S.fail=E.a.filter(a=>a.p<5).map(a=>a.id);E.saved=1;save()}
+ $('#ex').innerHTML=`<div class="q" style="max-width:680px;margin:0 auto"><div class="qn"><span>Resultado</span><span>${E.a.length} cócteles</span></div><p class="score">${pc}%</p><p>${pts.toFixed(1).replace('.0','').replace('.',',')} de ${max} puntos. ${S.fail.length?S.fail.length+(S.fail.length>1?' cócteles con algo por repasar.':' cóctel con algo por repasar.'):'Examen perfecto.'}</p><div class="scroll"><table><thead><tr><th>Cóctel</th><th class="c">Técnica</th><th class="c">Vaso</th><th class="c">Ingred.</th><th class="c">Garnish</th></tr></thead><tbody>${E.a.map(a=>`<tr><td>${esc(C[a.id].n)}</td><td class="c ${a.t?'y':'n'}">${a.t?'✓':'✗'}</td><td class="c ${a.g?'y':'n'}">${a.g?'✓':'✗'}</td><td class="c ${a.ok===a.of?'y':'n'}">${a.ok}/${a.of}</td><td class="c ${a.gar?'y':'n'}">${a.gar?'✓':'✗'}</td></tr>`).join('')}</tbody></table></div><div class="qa">${S.fail.length?'<button class="btn" id="exFail">Repasar fallados en el quiz</button><button class="btn" id="exRetry">Rendir solo los fallados</button>':''}<button class="btn pri" id="exGo">Nuevo examen de 20</button></div></div>`;
+}
+$('#ex').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.id==='exGo')return startEx();
+ if(t.id==='exRetry')return startEx(shuffle(S.fail.slice()));
+ if(t.id==='exFail'){view('quiz');deckSel.value='fail';return buildQ()}
+ if(!E)return;const u=E.cur,d=C[E.ids[E.i]];
+ if(t.id==='exReset'){E.cur=newCur(d);return renderEx()}
+ if(t.id==='exSwap'){
+  const used=new Set(E.ids);const pool=C.map(x=>x.id).filter(id=>!used.has(id));
+  const newId=(pool.length?shuffle(pool):shuffle(C.map(x=>x.id).filter(id=>id!==d.id)))[0];
+  E.ids[E.i]=newId;E.cur=newCur(C[newId]);return renderEx();
+ }
+ if(t.id==='exRev'){
+  if(!(u.t&&u.g&&u.garPick!=null)){u.warn='Elige técnica, cristalería y garnish antes de confirmar.';return renderEx()}
+  u.rev=true;u.warn=null;return renderEx();
+ }
+ if(t.id==='exNext'){
+  const ok=grade(d,u).ok;
+  const of=d.i.length,ingScore=ok/of;
+  const tc=d.t.includes(u.t),gc=d.g.includes(u.g),garC=u.garPick!=null&&u.garBank[u.garPick]===d.gar;
+  const p=(tc?1:0)+(gc?1:0)+2*ingScore+(garC?1:0);
+  E.a.push({id:d.id,t:tc,g:gc,ok,of,gar:garC,p});S.lv[d.id]=p===5?Math.min(3,lv(d.id)+1):0;save();
+  E.i++;if(E.i<E.ids.length)E.cur=newCur(C[E.ids[E.i]]);renderEx();window.scrollTo({top:$('#ex').offsetTop-20,behavior:'smooth'});
+ }
+});
+$('#ex').addEventListener('change',e=>{
+ if(!E)return;const t=e.target,u=E.cur;if(u.rev)return;
+ if(t.id==='e2t'){u.t=t.value||null;u.warn=null;return renderEx()}
+ if(t.id==='e2g'){u.g=t.value||null;u.warn=null;return renderEx()}
+ if(t.id==='e2gar'){u.garPick=t.value===''?null:+t.value;u.warn=null;return renderEx()}
+ if(t.classList.contains('e2ing')){u.ingPick[+t.dataset.rk]=t.value===''?null:+t.value;return renderEx()}
+ if(t.classList.contains('e2amt')){u.amtPick[+t.dataset.rk]=t.value===''?null:+t.value;return renderEx()}
+});
+stats();carta();convTable();buildQ();
+}
+</script>
+</body>
+</html>
