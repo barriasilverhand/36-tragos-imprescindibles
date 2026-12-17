@@ -514,14 +514,19 @@ deckSel.addEventListener('change',buildQ);
 // examen (hoja oficial: trago al centro, campos en listas desplegables)
 const TK=Object.keys(T),GK=Object.keys(G);
 let E=null;
+// Equivalencias: nombres distintos para lo mismo (el menú nunca mezcla equivalentes y la corrección los acepta)
+const ECAN=[['vermouth rojo',/^vermouth ro(jo|sso)$/],['jugo de limón',/^jugo de limón( fresco)?$/],['jarabe simple',/^(jarabe de goma|jarabe simple|syrup simple)( \(opcional\))?$/],['whiskey',/^(whiskey|bourbon o whiskey|bourbon whiskey)$/],['scotch',/^(whisky escocés|scotch whisky)$/],['pisco',/^(pisco|pisco transparente|tres palos o pisco|pisco o brandy)$/],['triple sec',/^(triple sec|cointreau o triple sec)$/],['crema de cacao',/^(licor )?crema de cacao$/],['espumante',/^(espumante|prosecco)$/],['menta',/^(hierbabuena o menta|menta|menta fresca)$/],['albúmina',/^albúmina( \(opcional\))?$/]];
+const canon=n=>{const k=n.toLowerCase();for(const[c,re]of ECAN)if(re.test(k))return c;return k};
+// Garnish: cuenta el ingrediente, no el detalle ("perfumar con twist...", media luna vs piel, etc.)
+const GKEYS=[['naranja',/naranja/],['limón',/lim[oó]n/],['lima',/\blima\b/],['cereza',/cereza/],['aceituna',/aceituna/],['menta',/menta|hierbabuena/],['apio',/apio/],['piña',/piña/],['mora',/\bmora\b|frambuesa/],['canela',/canela/],['café',/granos de café/],['romero',/romero/],['jengibre',/jengibre/],['angostura',/angostura/],['sal',/\bsal\b/],['manzana',/manzana/],['fruta',/fruta de estación/],['hierba',/hierba arom/]];
+function garCore(g){const t=g.toLowerCase().split(/;?\s*perfumar/)[0],k=GKEYS.filter(([,re])=>re.test(t)).map(([n])=>n);if(k.length)return k.sort().join('+');return /sin garnish/.test(t)?'ninguno':/botánico|a elección/.test(t)?'botánico':t}
 function newCur(d){
  const correct=d.i.map(x=>x[1]);
- const pool=ALLING.filter(n=>!correct.includes(n));
+ const cc=new Set(d.i.map(x=>canon(x[1]))),seen=new Set(),pool=ALLING.filter(n=>{const c=canon(n);if(cc.has(c)||seen.has(c))return false;seen.add(c);return true});
  const distractN=Math.min(4,Math.max(2,correct.length));
  const bank=shuffle([...correct,...shuffle(pool.slice()).slice(0,distractN)]);
  const nums=[...new Set([...VALS,...d.i.filter(x=>typeof x[0]==='number').map(x=>x[0])])].sort((a,b)=>a-b),strs=[...new Set([...d.i.filter(x=>typeof x[0]!=='number').map(x=>x[0]),...shuffle(NONNUM.filter(v=>!d.i.some(x=>x[0]===v))).slice(0,3)])].sort((a,b)=>a.localeCompare(b,'es')),amts=[...nums,...strs],rowAmt=d.i.map(()=>amts);
- const garPool=ALLGAR.filter(g=>g!==d.gar);
- const garBank=shuffle([d.gar,...shuffle(garPool.slice()).slice(0,3)]);
+ const gc0=garCore(d.gar),seenG=new Set([gc0]),garBank=shuffle([d.gar,...shuffle(ALLGAR.slice()).filter(g=>{const c=garCore(g);if(seenG.has(c))return false;seenG.add(c);return true}).slice(0,3)]);
  return{t:null,g:null,rev:false,bank,ingPick:d.i.map(()=>null),amtPick:d.i.map(()=>null),rowAmt,garBank,garPick:null,warn:null};
 }
 function grade(d,u){
@@ -530,11 +535,11 @@ function grade(d,u){
  const rows=d.i.map((_,k)=>{
   const ip=u.ingPick[k];
   if(ip==null)return{ok:false,msg:'Fila sin completar'};
-  const name=u.bank[ip],j=d.i.findIndex((x,q)=>x[1]===name&&!used.has(q));
-  if(j<0)return{ok:false,msg:d.i.some(x=>x[1]===name)?esc(name)+' ya estaba en otra fila':esc(name)+' no lleva este trago'};
+  const name=u.bank[ip],cn=canon(name),j=d.i.findIndex((x,q)=>canon(x[1])===cn&&!used.has(q));
+  if(j<0)return{ok:false,msg:d.i.some(x=>canon(x[1])===cn)?esc(name)+' ya estaba en otra fila':esc(name)+' no lleva este trago'};
   used.add(j);
   const ap=u.amtPick[k],ok=same(ap==null?null:u.rowAmt[k][ap],d.i[j]);
-  return{ok,msg:esc(name)+': '+fmt(d.i[j])};
+  return{ok,msg:(name===d.i[j][1]?esc(name):esc(name)+' (= '+esc(d.i[j][1])+')')+': '+fmt(d.i[j])};
  });
  return{rows,ok:rows.filter(r=>r.ok).length,missing:d.i.filter((x,q)=>!used.has(q)).map(x=>esc(x[1])+': '+fmt(x))};
 }
@@ -551,7 +556,7 @@ function renderEx(){
  const artCls=rv?(d.g.includes(u.g)?'ok':'bad'):'';
  const techFld=`<label class="fld">Técnica<select id="e2t" ${rv?'disabled':''}><option value="">—</option>${TK.map(t=>`<option value="${t}" ${u.t===t?'selected':''}>${T[t][0]}</option>`).join('')}</select></label>${rv?`<p class="verdict ${d.t.includes(u.t)?'ok':'no'}">${d.t.includes(u.t)?'Correcto':'Era'}: ${esc(d.tt)}</p>`:''}`;
  const glassFld=`<label class="fld">Cristalería<select id="e2g" ${rv?'disabled':''}><option value="">—</option>${GK.map(g=>`<option value="${g}" ${u.g===g?'selected':''}>${G[g][0]}</option>`).join('')}</select></label>${rv?`<p class="verdict ${d.g.includes(u.g)?'ok':'no'}">${d.g.includes(u.g)?'Correcto':'Era'}: ${esc(d.gt)}</p>`:''}`;
- const garFld=`<label class="fld">Garnish<select id="e2gar" ${rv?'disabled':''}><option value="">—</option>${u.garBank.map((g,j)=>`<option value="${j}" ${u.garPick===j?'selected':''}>${esc(g)}</option>`).join('')}</select></label>${rv?`<p class="verdict ${u.garBank[u.garPick]===d.gar?'ok':'no'}">${u.garBank[u.garPick]===d.gar?'Correcto':'Era'}: ${esc(d.gar)}</p>`:''}`;
+ const garFld=`<label class="fld">Garnish<select id="e2gar" ${rv?'disabled':''}><option value="">—</option>${u.garBank.map((g,j)=>`<option value="${j}" ${u.garPick===j?'selected':''}>${esc(g)}</option>`).join('')}</select></label>${rv?`<p class="verdict ${garCore(u.garBank[u.garPick])===garCore(d.gar)?'ok':'no'}">${garCore(u.garBank[u.garPick])===garCore(d.gar)?'Correcto':'Era'}: ${esc(d.gar)}</p>`:''}`;
  const gr=rv?grade(d,u):null;
  const ingRows=d.i.map((_,k)=>{
   const ip=u.ingPick[k],ap=u.amtPick[k];
@@ -561,7 +566,7 @@ function renderEx(){
  <div class="ex2">
   <div class="side">${techFld}${glassFld}</div>
   <div class="center"><div class="artbox ${artCls}">${art}</div><div class="big">${esc(d.n)}</div></div>
-  <div class="side">${garFld}<div>${ingRows}</div></div>
+  <div class="side">${garFld}<div><p class="meta" style="margin:12px 0 0">Ingredientes y medidas · el orden no importa</p>${ingRows}</div></div>
  </div>
  <div class="qa">${rv?`<button class="btn pri" id="exNext">${E.i+1<E.ids.length?'Siguiente cóctel':'Ver resultado'}</button>`:`<button class="btn" id="exReset">Actualizar</button><button class="btn" id="exSwap">Cambiar de trago</button><button class="btn pri" id="exRev">Confirmar respuesta</button>`}</div>
  ${(!rv&&u.warn)?`<p class="verdict no" style="text-align:right">${esc(u.warn)}</p>`:''}</div>`;
@@ -590,7 +595,7 @@ $('#ex').addEventListener('click',e=>{
  if(t.id==='exNext'){
   const ok=grade(d,u).ok;
   const of=d.i.length,ingScore=ok/of;
-  const tc=d.t.includes(u.t),gc=d.g.includes(u.g),garC=u.garPick!=null&&u.garBank[u.garPick]===d.gar;
+  const tc=d.t.includes(u.t),gc=d.g.includes(u.g),garC=u.garPick!=null&&garCore(u.garBank[u.garPick])===garCore(d.gar);
   const p=(tc?1:0)+(gc?1:0)+2*ingScore+(garC?1:0);
   E.a.push({id:d.id,t:tc,g:gc,ok,of,gar:garC,p});S.lv[d.id]=p===5?Math.min(3,lv(d.id)+1):0;save();
   E.i++;if(E.i<E.ids.length)E.cur=newCur(C[E.ids[E.i]]);renderEx();window.scrollTo({top:$('#ex').offsetTop-20,behavior:'smooth'});
